@@ -1,0 +1,37 @@
+CREATE TABLE users (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ email VARCHAR(190) NOT NULL UNIQUE,
+ password_hash VARCHAR(255) NOT NULL,
+ role ENUM('customer','admin') NOT NULL DEFAULT 'customer'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE categories (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(80) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE products (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ category_id INT UNSIGNED NOT NULL,
+ name VARCHAR(120) NOT NULL,
+ price INT UNSIGNED NOT NULL,
+ FOREIGN KEY(category_id) REFERENCES categories(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE orders (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ user_id INT UNSIGNED NOT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(user_id) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE order_items (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ order_id INT UNSIGNED NOT NULL,
+ product_id INT UNSIGNED NULL,
+ name VARCHAR(120) NOT NULL,
+ price INT UNSIGNED NOT NULL,
+ quantity INT UNSIGNED NOT NULL,
+ FOREIGN KEY(order_id) REFERENCES orders(id),
+ FOREIGN KEY(product_id) REFERENCES products(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+INSERT INTO categories(name) VALUES ('Бумага'),('Письмо'),('Организация');
+INSERT INTO products(category_id,name,price) VALUES
+ (1,'Тетрадь в клетку, 48 листов',450),(1,'Скетчбук A5',1500),(2,'Ручка гелевая',350),
+ (2,'Набор маркеров',1800),(3,'Папка для документов',750),(3,'Пенал тканевый',2100);

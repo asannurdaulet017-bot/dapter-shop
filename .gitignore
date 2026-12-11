@@ -1,0 +1,6 @@
+/config.php
+/.env
+/.idea/
+/.vscode/
+/vendor/
+*.log
